@@ -57,9 +57,7 @@ Not a west project: `wasi-sdk/`, a toolchain from an earlier plan to run drivers
 Outside the workspace (KiCad hardware projects, not built by west), in `~/dev/currentmakers/`:
 - `colibri_mcu2/`, `colibri_mcu3/`, `colibri_mcu6/`, `colibri_mcu7/`, `colibri_8/`, `colibri_comm_ethernet/` and the
   other `colibri_comm_*/` modules;
-- `kicad_libraries/` (`cmlib`);
-- `colibri-sdk/`, a stale May 2026 snapshot of the SDK headers (not under git). Don't use it: the SDK is
-  `colibri-zephyr/colibri-sdk`.
+- `kicad_libraries/` (`cmlib`).
 
 Public docs: https://stm32world.com/wiki/Colibri and https://currentmakers.com/products/colibri. The wiki has no
 pin tables. Use the netlists (`zephyr-cm/CLAUDE.md`, "Extracting hardware facts").
