@@ -1,0 +1,62 @@
+# Copyright (c) 2026, CurrentMakers.com and the individuals that have contributed to this project.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# West manifest for the Colibri workspace (topology T3: this repository only holds the manifest and the
+# cross-repository documentation; every code repository is a project below).
+
+manifest:
+  remotes:
+    - name: zephyrproject
+      url-base: https://github.com/zephyrproject-rtos
+    - name: currentmakers
+      url-base: git@github.com:currentmakers
+    - name: niclash
+      url-base: git@github.com:niclash
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject
+      revision: v4.4.0
+      west-commands: scripts/west-commands.yml
+      import:
+        name-allowlist:
+          - littlefs
+          - picolibc
+          - hal_stm32
+          - hal_st
+          - hal_nordic
+          - hal_rpi_pico
+          - cmsis_6
+          - zcbor
+
+    # Zephyr modules (each has zephyr/module.yml)
+    - name: zephyr-cm                 # boards, shields, bindings, hardware specifications
+      remote: currentmakers
+      revision: master
+      path: zephyr-cm
+    - name: zephyr-ws2812b-pwm        # WS2812 PWM+DMA led-strip driver
+      remote: currentmakers
+      revision: master
+      path: modules/lib/zephyr-ws2812b-pwm
+    - name: hakkas                    # FBP runtime; also a standalone CMake project (POSIX)
+      remote: niclash
+      revision: main
+      path: hakkas
+
+    # Application and module code
+    - name: colibri-sdk               # module/host contract for I/O and Comm modules (headers; Zephyr module)
+      remote: currentmakers
+      revision: master
+      path: colibri-sdk
+    - name: colibri-runtime           # the Zephyr application (firmware)
+      remote: currentmakers
+      revision: master
+      path: colibri-runtime
+    - name: colibri-drivers           # I/O-module (PIC) driver code; not a Zephyr module
+      remote: currentmakers
+      revision: master
+      path: colibri-drivers
+
+  self:
+    path: colibri-manifest
