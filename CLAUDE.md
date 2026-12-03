@@ -11,8 +11,8 @@ one checkout, the one in this workspace. There are no other clones under `~/dev`
 
 - **MCU modules:**
   - Targets: **MCU2 (STM32H562RGT6)**, **MCU6 (STM32H735RGV6)** and **MCU7 (RP2350A)**.
-  - MCU3 (STM32F405) is given up (2026-12-02): it is too short of memory, and Hakkas will not fit. It is no longer a
-    target; MCU6 is the bench board.
+  - These are the only supported modules. Each has at least 512 KB of SRAM, which customers need to have both Hakkas
+    and Lua. MCU6 is the bench board and the reference.
 - **Carrier:** **Colibri 8 rev B** (7 I/O slots + 1 Communications slot). **All software is developed and tested on
   rev B** until rev C boards exist. Rev C is in schematic and layout, not fabricated (branch `rev-c` in `../colibri_8`).
   Keep rev C behaviour in a separate shield variant.
@@ -56,7 +56,7 @@ their `colibri-sdk/*.h` from it, and neither keeps a copy.
 Not a west project: `wasi-sdk/`, a toolchain from an earlier plan to run drivers as WASM.
 
 Outside the workspace (KiCad hardware projects, not built by west), in `~/dev/currentmakers/`:
-- `colibri_mcu2/`, `colibri_mcu3/`, `colibri_mcu6/`, `colibri_mcu7/`, `colibri_8/`, `colibri_comm_ethernet/` and the
+- `colibri_mcu2/`, `colibri_mcu6/`, `colibri_mcu7/`, `colibri_8/`, `colibri_comm_ethernet/` and the
   other `colibri_comm_*/` modules;
 - `kicad_libraries/` (`cmlib`).
 
@@ -68,8 +68,8 @@ pin tables. Use the netlists (`zephyr-cm/CLAUDE.md`, "Extracting hardware facts"
 ```bash
 cd ~/dev/currentmakers/colibri-zephyr
 source .venv/bin/activate
-west build -p -b colibri_mcu3 --shield colibri_carrier colibri-runtime        # the reference port
-west build -p -b colibri_mcu6 zephyr/samples/basic/blinky                     # MCU6 bring-up
+west build -p -b colibri_mcu6 --shield "colibri_carrier colibri_carrier_noflash" colibri-runtime  # the bench
+west build -p -b colibri_mcu6 zephyr/samples/basic/blinky
 west flash -r stm32cubeprogrammer                                             # connect-under-reset
 ```
 
