@@ -90,14 +90,17 @@ switches set per target.
 
 ## Order of work (rev B + MCU6 + W5500)
 
-1. **Network bring-up:**
-   - W5500 with DHCP, link-local addressing, mDNS and ping;
-   - the `/mcu` LittleFS mount;
-   - MCUboot with an external secondary slot.
-2. **Hakkas Zephyr port, plain HTTP/WS:**
-   - the PAL;
-   - the frontend from `/mcu/web`;
-   - a stub environment.
+1. **Network bring-up:** W5500 with DHCP and ping, and the `/mcu` and `/carrier` LittleFS mounts (done 2026-12-02 in
+   `zephyr-cm/samples/ethernet`). mDNS later. MCUboot is not a first-release requirement (decided 2026-12-03); it is
+   revisited on rev C.
+2. **Hakkas Zephyr port, plain HTTP/WS, hosted by colibri-runtime** (decided 2026-12-03: colibri-runtime is the
+   integration project; no separate host app, and no `native_sim` stage, since customers test their programs with
+   the desktop (POSIX) Hakkas and the Colibri emulator):
+   - Hakkas as a Zephyr module with the Zephyr PAL in `hakkas/src/platform/zephyr/`;
+   - colibri-runtime linking on MCU6 first (the code arena's `mpu_config` clashes with the H7 SoC's, T5.3);
+   - the frontend in `/mcu/web` and a provisioning file for the users, both uploaded with MCUmgr (no default
+     credentials, as European rules require);
+   - no environment yet.
 3. **colibri-io and the Colibri environment from the slot EEPROMs.** Lua moves onto colibri-io.
 4. **TLS**, then measure RAM and the handshake time.
 5. **Services:** SNTP, MQTT, SMTP, the JSON API.
