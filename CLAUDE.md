@@ -68,7 +68,7 @@ pin tables. Use the netlists (`zephyr-cm/CLAUDE.md`, "Extracting hardware facts"
 ```bash
 cd ~/dev/currentmakers/colibri-zephyr
 source .venv/bin/activate
-west build -p -b colibri_mcu6 --shield "colibri_carrier colibri_carrier_noflash" colibri-runtime  # the bench
+west build -p -b colibri_mcu6 --shield "colibri_carrier colibri_carrier_noflash colibri_comm_ethernet" colibri-runtime  # the bench
 west build -p -b colibri_mcu6 zephyr/samples/basic/blinky
 west flash -r stm32cubeprogrammer                                             # connect-under-reset
 ```
