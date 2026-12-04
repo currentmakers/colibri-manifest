@@ -103,6 +103,9 @@ switches set per target.
      credentials, as European rules require);
    - no environment yet.
 3. **colibri-io and the Colibri environment from the slot EEPROMs.** Lua moves onto colibri-io.
+   - The environment runs since 2026-12-04: each module's EEPROM holds a module descriptor
+     (`colibri-sdk/module-descriptor.md`), and every channel is offered to Hakkas for now.
+   - Open: colibri-io as the one owner of the slot I/O, and the Lua/Hakkas split.
 4. **TLS**, then measure RAM and the handshake time.
 5. **Services:** SNTP, MQTT, SMTP, the JSON API.
 6. **Further comm modules:** WiFi (ESP32), then RS-485 with Modbus as environment channels.
